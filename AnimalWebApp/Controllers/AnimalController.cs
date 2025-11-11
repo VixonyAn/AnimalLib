@@ -18,7 +18,7 @@ namespace AnimalWebApp.Controllers
 		[HttpGet]
 		public IEnumerable<Animal> Get()
 		{
-			return repo.Get(null);
+			return repo.Get(null, null, null, null, null, null);
 		}
 
 		// GET api/<AnimalController>/2

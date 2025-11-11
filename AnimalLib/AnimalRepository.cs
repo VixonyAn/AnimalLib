@@ -26,8 +26,33 @@ namespace AnimalLib
 		#endregion
 
 		#region Methods
-		public List<Animal> Get(string? sortBy = null)
+		public List<Animal> GetAll()
 		{
+			return _animals;
+		}
+
+		public List<Animal> Get(string? filterLetters, int? minAge, int? maxAge, int? minPrice, double? maxPrice, string? sortBy)
+		{
+			if (filterLetters != null)
+			{
+				_animals = _animals.Where(a => a.Category != null && a.Category.Contains(filterLetters, StringComparison.OrdinalIgnoreCase)).ToList();
+			}
+			if (minAge != 0)
+			{
+				_animals = _animals.Where(a => a.Age >= minAge).ToList();
+			}
+			if (maxAge != 0)
+			{
+				_animals = _animals.Where(a => a.Age <= maxAge).ToList();
+			}
+			if (minPrice != 0)
+			{
+				_animals = _animals.Where(a => a.Price >= minPrice).ToList();
+			}
+			if (maxPrice != 0)
+			{
+				_animals = _animals.Where(a => a.Price <= maxPrice).ToList();
+			}
 			if (sortBy != null)
 			{
 				if (sortBy == "Category")

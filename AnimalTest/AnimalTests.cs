@@ -122,12 +122,12 @@ namespace AnimalTest
 		{
 			//Arrange
 			IAnimalRepository repo = new AnimalRepository();
-			List<Animal> animalList = repo.Get(null);
+			List<Animal> animalList = repo.GetAll();
 			int countBefore = animalList.Count;
 
 			//Act
 			repo.Add(new Animal("Dog", 3, 950));
-			animalList = repo.Get(null);
+			animalList = repo.GetAll();
 			int countAfter = animalList.Count;
 
 			//Assert
